@@ -37,8 +37,8 @@
   status = 200
 
 [[redirects]]
-  from = "/sfm-case-study-gift-shop-bowling-green"
-  to = "/sfm-case-study-gift-shop-bowling-green.html"
+  from = "/sfm-case-study-towing-company-perrysburg"
+  to = "/sfm-case-study-towing-company-perrysburg.html"
   status = 200
 
 [[redirects]]
