@@ -29,6 +29,23 @@
   to = "/sfm-social-media-marketing-toledo.html"
   status = 200
 
+
+# Case study pages (buyer pages, Nov 2026)
+[[redirects]]
+  from = "/sfm-case-study-law-firm-perrysburg"
+  to = "/sfm-case-study-law-firm-perrysburg.html"
+  status = 200
+
+[[redirects]]
+  from = "/sfm-case-study-towing-company-perrysburg"
+  to = "/sfm-case-study-towing-company-perrysburg.html"
+  status = 200
+
+[[redirects]]
+  from = "/sfm-case-study-trade-association-toledo"
+  to = "/sfm-case-study-trade-association-toledo.html"
+  status = 200
+
 # Pretty URLs — serve /sfm-services instead of /sfm-services.html
 [[redirects]]
   from = "/sfm-services"
