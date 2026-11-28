@@ -11,6 +11,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <!-- Google tag (gtag.js): G-CDLWCX753N plus G-41WDXQSBD3, the GA4 property that reads in Windsor (294896811) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDLWCX753N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CDLWCX753N');
+    gtag('config', 'G-41WDXQSBD3');
+  </script>
 </head>
 <body>
   <main class="page-shell thanks-shell" aria-labelledby="page-title">
@@ -25,5 +34,9 @@
       <a class="secondary-link" href="https://salesfunnelmarketing.us">While you wait, see what we do for local businesses at salesfunnelmarketing.us</a>
     </section>
   </main>
+<script>
+  /* Thank-you page: counts a free-resource sign-up (softer than a contact form or booking). */
+  try { if (typeof gtag === 'function') gtag('event', 'lead_magnet_signup', { method: 'thanks' }); } catch (e) {}
+</script>
 </body>
 </html>
