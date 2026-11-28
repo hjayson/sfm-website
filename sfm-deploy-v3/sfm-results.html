@@ -327,6 +327,7 @@
       transition: var(--transition); display: flex; flex-direction: column;
     }
     .pw-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .pw-card.pw-center { grid-column: 2; }
     .pw-card.featured { background: var(--navy); border-color: transparent; grid-column: span 3; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
     .pw-stars { color: #FFB800; font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; }
     .pw-text { font-size: 15px; color: var(--text-body); line-height: 1.75; font-style: italic; flex: 1; margin-bottom: 20px; }
@@ -420,6 +421,7 @@
       .cs-results { padding: 36px 28px; }
       .pw-grid { grid-template-columns: 1fr; }
       .pw-card.featured { grid-column: span 1; }
+      .pw-card.pw-center { grid-column: auto; }
       .ind-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 540px) {
@@ -967,7 +969,7 @@
           </div>
         </article>
 
-        <article class="pw-card reveal reveal-delay-1">
+        <article class="pw-card pw-center reveal reveal-delay-1">
           <div class="pw-stars">★★★★★</div>
           <p class="pw-text">"Jayson at Sales Funnel Marketing is amazing! He's shared so many helpful tips, tricks, and hands-on tools for social media and AI that have really helped me grow my business online presence."</p>
           <div class="pw-footer">
@@ -979,18 +981,6 @@
           </div>
         </article>
 
-        <article class="pw-card reveal reveal-delay-2">
-          <div class="pw-stars">★★★★★</div>
-          <p class="pw-text">"Working with Jayson has been a game changer for our online presence. He brings real expertise in social media and AI together in a way that actually works for local businesses like ours."</p>
-          <div class="pw-footer">
-            <div class="pw-avatar">T</div>
-            <div>
-              <div class="pw-name">Tom R.</div>
-              <div class="pw-biz">Service Business Owner, Perrysburg</div>
-            </div>
-          </div>
-        </article>
-        <!-- UPDATE: Replace Tom R. above with a real Google review when you pull the full list from your Google Business Profile -->
 
       </div>
 
