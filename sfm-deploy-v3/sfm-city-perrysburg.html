@@ -94,6 +94,17 @@
     .city-tags { display:flex; flex-wrap:wrap; gap:10px; }
     .city-tag { padding:8px 16px; background:var(--off-white); border-radius:20px; font-size:13px; font-weight:700; color:var(--navy); text-decoration:none; transition:all 0.2s; }
     .city-tag:hover, .city-tag.active { background:var(--orange); color:var(--white); }
+    .local-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:32px; align-items:start; margin-top:28px; }
+    .local-list { list-style:none; padding:0; margin:0; }
+    .local-list li { background:var(--white); border-radius:14px; padding:18px 20px; margin-bottom:14px; box-shadow:0 2px 16px rgba(0,0,0,0.06); border-left:4px solid var(--orange); font-size:15px; line-height:1.65; color:#444; }
+    .local-list li strong { display:block; color:var(--navy); font-size:16px; margin-bottom:4px; }
+    .local-photo { width:100%; height:auto; border-radius:14px; display:block; }
+    .local-photo-cap { font-size:13px; color:#777; margin-top:8px; line-height:1.5; }
+    .visit-card { background:var(--white); border-radius:14px; padding:28px 28px 20px; box-shadow:0 2px 16px rgba(0,0,0,0.06); border-top:4px solid var(--orange); }
+    .visit-card address { font-style:normal; font-size:17px; line-height:1.7; color:var(--navy); font-weight:700; margin-bottom:12px; }
+    .visit-card p { font-size:15px; margin-bottom:10px; }
+    .visit-card a { color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+    @media(max-width:768px) { .local-grid{grid-template-columns:1fr;} }
     footer { background:var(--navy); padding:40px; text-align:center; }
     .footer-copy { font-size:13px; color:rgba(255,255,255,0.25); }
     .footer-copy a { color:rgba(255,255,255,0.35); text-decoration:none; }
@@ -152,7 +163,31 @@
       "name": "Do you work with businesses specifically in Perrysburg?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, and we have for years. We're based in Perrysburg and serve businesses across Northwest Ohio, including Perrysburg, Wood County, and the entire Toledo metro area. We know the market because we live and work here."
+        "text": "Yes, and we have for years. We're based in Perrysburg and serve businesses across Northwest Ohio, including Perrysburg, Rossford, Wood County and the rest of Northwest Ohio. We know the market because we live and work here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is Sales Funnel Marketing located?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our address is 26817 Lake Vue Dr, Perrysburg, OH 43551, and our phone number is (419) 308-4576. We meet clients by appointment, Monday to Friday, 9 AM to 5 PM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you come to my Perrysburg business for photos and video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We don't have a studio, so every photo and video shoot happens on location: your storefront, office, job site or event in Perrysburg or anywhere in Northwest Ohio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are you part of the Perrysburg business community?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We're members of the Perrysburg Area Chamber of Commerce, and Jayson hosts NetWORKs Café, a free monthly networking group for local business owners."
       }
     },
     {
@@ -181,7 +216,7 @@
     }
   ]
 }
-  </script>
+</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -317,7 +352,7 @@
 <div class="stats-bar">
   <div class="stats-inner">
     <div class="stat"><strong>127+</strong><span>NW Ohio businesses served</span></div>
-    <div class="stat"><strong>3×</strong><span>Avg. sales growth in 90 days</span></div>
+    <div class="stat"><strong>2017</strong><span>Founded in Perrysburg</span></div>
     <div class="stat"><strong>5.0 ⭐</strong><span>Google rating · 55 reviews</span></div>
     <div class="stat"><strong>Local</strong><span>Perrysburg, OH based agency</span></div>
   </div>
@@ -358,6 +393,35 @@
   </div>
 
   <div class="section">
+    <div class="section-label">Rooted Here</div>
+    <h2>Part of the Perrysburg business community since 2017.</h2>
+    <p>Sales Funnel Marketing started in Perrysburg in 2017, and it is still run from here by founder Jayson Hines. We don&#39;t hand your account to a national team. You work with people who show up at the same chamber events, coffee meetups and community stages as your customers.</p>
+    <div class="local-grid">
+      <ul class="local-list">
+        <li><strong>Perrysburg Area Chamber of Commerce member</strong>We&#39;re members of the Perrysburg, Maumee and Bowling Green chambers and the Home Builders Association of Greater Toledo.</li>
+        <li><strong>Host of NetWORKs Caf&eacute;</strong>Jayson started NetWORKs Caf&eacute; in 2019: a free, no-pitch networking group for local business owners, now 1,700+ members, meeting the first Wednesday of every month. <a href="sfm-networks-cafe.html" style="color:var(--navy);font-weight:700;">See the next meetup</a>.</li>
+        <li><strong>Photo and video, on location</strong>We don&#39;t have a studio. We come to your shop, office or job site in Perrysburg and film and photograph the real work, the real team and the real space.</li>
+        <li><strong>Voted Toledo&#39;s Best Ad Agency</strong>Readers of Toledo City Paper voted us Best Ad Agency in Best of Toledo 2025.</li>
+      </ul>
+      <div>
+        <img class="local-photo" src="images/jayson-on-location.jpg" alt="Jayson Hines of Sales Funnel Marketing filming a speaker on stage at a community event" width="1400" height="934" loading="lazy" decoding="async">
+        <p class="local-photo-cap">Jayson filming on location at a community event. We bring the camera to you.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Find Us</div>
+    <h2>Sales Funnel Marketing in Perrysburg, Ohio.</h2>
+    <div class="visit-card">
+      <address>Sales Funnel Marketing<br>26817 Lake Vue Dr<br>Perrysburg, OH 43551</address>
+      <p>Phone: <a href="tel:+14193084576">(419) 308-4576</a></p>
+      <p>Hours: Monday to Friday, 9 AM to 5 PM</p>
+      <p>We meet clients by appointment and do our photo and video shoots on location. <a href="https://www.google.com/maps/search/?api=1&amp;query=Sales+Funnel+Marketing+26817+Lake+Vue+Dr+Perrysburg+OH+43551" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>
+  </div>
+
+  <div class="section">
     <div class="section-label">What We Do</div>
     <h2>Everything your Perrysburg business needs to grow online.</h2>
     <p>For local custom builders and design-build firms, explore our <a href="/sfm-homebuilders">home builder and remodeler marketing services in Perrysburg</a>. We connect project photography, video, websites, advertising, and inquiry follow-up around the work you want more of.</p>
@@ -389,7 +453,19 @@
     <h2>What Perrysburg business owners ask us.</h2>
     <div class="faq-item">
       <button class="faq-question">Do you work with businesses specifically in Perrysburg?<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes, and we have for years. We're based in Perrysburg and serve businesses across Northwest Ohio, including Perrysburg, Wood County, and the entire Toledo metro area. We know the market because we live and work here.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes, and we have for years. We're based in Perrysburg and serve businesses across Northwest Ohio, including Perrysburg, Rossford, Wood County and the rest of Northwest Ohio. We know the market because we live and work here.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Where is Sales Funnel Marketing located?<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <div class="faq-answer"><div class="faq-answer-inner">Our address is 26817 Lake Vue Dr, Perrysburg, OH 43551, and our phone number is (419) 308-4576. We meet clients by appointment, Monday to Friday, 9 AM to 5 PM.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Do you come to my Perrysburg business for photos and video?<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. We don&#39;t have a studio, so every photo and video shoot happens on location: your storefront, office, job site or event in Perrysburg or anywhere in Northwest Ohio.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Are you part of the Perrysburg business community?<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. We&#39;re members of the Perrysburg Area Chamber of Commerce, and Jayson hosts NetWORKs Caf&eacute;, a free monthly networking group for local business owners.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-question">How long until I see results?<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
