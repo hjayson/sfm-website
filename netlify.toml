@@ -46,6 +46,11 @@
   to = "/sfm-case-study-trade-association-toledo.html"
   status = 200
 
+[[redirects]]
+  from = "/sfm-case-study-facebook-page-northwest-ohio"
+  to = "/sfm-case-study-facebook-page-northwest-ohio.html"
+  status = 200
+
 # Pretty URLs — serve /sfm-services instead of /sfm-services.html
 [[redirects]]
   from = "/sfm-services"
