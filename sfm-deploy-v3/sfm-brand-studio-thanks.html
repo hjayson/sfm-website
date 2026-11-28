@@ -29,6 +29,15 @@ h1 span{color:var(--orange);}
 .dl:hover{background:var(--orange-d);}
 .back{margin-top:26px;}.back a{color:rgba(255,255,255,.55);text-decoration:none;font-size:14px;font-weight:600;}
 </style>
+  <!-- Google tag (gtag.js): G-CDLWCX753N plus G-41WDXQSBD3, the GA4 property that reads in Windsor (294896811) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDLWCX753N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CDLWCX753N');
+    gtag('config', 'G-41WDXQSBD3');
+  </script>
 </head>
 <body>
   <div class="logo"><img src="images/sfm-logo.png" alt="Sales Funnel Marketing"><b>Sales <span>Funnel</span> Marketing</b></div>
@@ -97,6 +106,10 @@ document.getElementById('palDl').addEventListener('click',function(){
 });
 })();
 </script>
-<script defer src="/sfm-tracking.js?v=20261021"></script>
+<script defer src="/sfm-tracking.js?v=20261128"></script>
+<script>
+  /* Thank-you page: counts a free-resource sign-up (softer than a contact form or booking). */
+  try { if (typeof gtag === 'function') gtag('event', 'lead_magnet_signup', { method: 'sfm-brand-studio-thanks' }); } catch (e) {}
+</script>
 </body>
 </html>

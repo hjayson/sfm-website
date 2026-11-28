@@ -21,7 +21,7 @@
       cta_location: link.getAttribute('data-cta-location') ||
         (link.closest('nav') ? 'navigation' : link.closest('footer') ? 'footer' : 'body'),
       transport_type: 'beacon',
-      send_to: 'G-CDLWCX753N'
+      send_to: ['G-CDLWCX753N', 'G-41WDXQSBD3']
     };
     // Never send query strings, contact form fields, or visitor details.
     if (isBooking) parameters.link_url = destination.origin + destination.pathname;
