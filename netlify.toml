@@ -11,6 +11,24 @@
   to = "/sfm-holiday-offer.html"
   status = 200
 
+# Social media page moved to one Toledo page (Nov 2026). Forced so the old file doesn't shadow the redirect.
+[[redirects]]
+  from = "/sfm-social-media-management"
+  to = "/sfm-social-media-marketing-toledo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sfm-social-media-management.html"
+  to = "/sfm-social-media-marketing-toledo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sfm-social-media-marketing-toledo"
+  to = "/sfm-social-media-marketing-toledo.html"
+  status = 200
+
 # Pretty URLs — serve /sfm-services instead of /sfm-services.html
 [[redirects]]
   from = "/sfm-services"
