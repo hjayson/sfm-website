@@ -1,3 +1,5 @@
+/* SFM phone tweaks: hide the holiday snowmen on phones so they don't cover text. Delete this line to undo. */
+(function(){try{var s=document.createElement('style');s.textContent='@media (max-width:640px){.sfmh-man{display:none!important}}';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /* SFM phone menu v1: builds one short menu and wires every hamburger to it. */
 (function(){
   var MAIN=[["Services","/sfm-services.html"],["Pricing","/sfm-pricing.html"],["Results","/sfm-results.html"],["Our Work","/sfm-portfolio.html"],["About","/sfm-about.html"],["Contact","/sfm-contact.html"]];
