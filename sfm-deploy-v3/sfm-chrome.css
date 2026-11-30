@@ -1,0 +1,47 @@
+/* SFM shared menu + footer v1 (Nov 30 2026). One top menu and one footer on every page.
+   Undo: revert the GitHub PR that added this file. */
+#sfmNav{position:sticky;top:0;left:0;right:0;z-index:1000;display:block;width:100%;height:auto;margin:0;padding:0;border:0;
+  background:rgba(10,22,40,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.07);transform:none;font-family:inherit}
+#sfmNav.sfmn-fixed{position:fixed}
+#sfmNav.sfmn-overlay{position:fixed;background:linear-gradient(180deg,rgba(10,22,40,.86),rgba(10,22,40,0));box-shadow:none}
+#sfmNav *,#sfmNav *::before,#sfmNav *::after{box-sizing:border-box}
+#sfmNav .sfmn-in{max-width:1200px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:18px}
+#sfmNav a{text-decoration:none}
+#sfmNav .sfmn-logo{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.2px;white-space:nowrap;flex:none}
+#sfmNav .sfmn-logo img{height:36px;width:auto;display:block;border-radius:0;margin:0}
+#sfmNav .sfmn-logo b{color:#E85D26;font-weight:800}
+#sfmNav .sfmn-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+#sfmNav .sfmn-links li{list-style:none;margin:0;padding:0;position:relative}
+#sfmNav .sfmn-links a,#sfmNav .sfmn-dd>button{display:block;padding:9px 11px;border-radius:8px;color:rgba(255,255,255,.82);font:inherit;font-size:14.5px;font-weight:600;background:none;border:0;cursor:pointer;line-height:1.2}
+#sfmNav .sfmn-links a:hover,#sfmNav .sfmn-dd>button:hover,#sfmNav .sfmn-links a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.07)}
+#sfmNav .sfmn-dd>button::after{content:"";display:inline-block;margin-left:6px;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+#sfmNav .sfmn-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:8px;display:none;min-width:230px}
+#sfmNav .sfmn-menu>div{background:#0f1e36;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#sfmNav .sfmn-menu a{padding:9px 12px;font-size:14px;white-space:nowrap}
+#sfmNav .sfmn-dd:hover .sfmn-menu,#sfmNav .sfmn-dd:focus-within .sfmn-menu{display:block}
+#sfmNav .sfmn-cta{flex:none;display:inline-flex;align-items:center;background:#E85D26;color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:9px;white-space:nowrap;box-shadow:0 8px 24px rgba(232,93,38,.3)}
+#sfmNav .sfmn-cta:hover{background:#ff7a45}
+#sfmNav .sfmn-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;margin:0 -10px 0 0;background:none;border:0;cursor:pointer;flex:none}
+#sfmNav .sfmn-burger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;margin:0}
+#sfmNav a:focus-visible,#sfmNav button:focus-visible{outline:2px solid #ff7a45;outline-offset:2px}
+@media (max-width:1100px){#sfmNav .sfmn-links{display:none}#sfmNav .sfmn-cta{margin-left:auto}#sfmNav .sfmn-burger{display:flex}}
+@media (max-width:640px){#sfmNav .sfmn-in{padding:0 16px;gap:10px;height:62px}#sfmNav .sfmn-logo span{display:none}#sfmNav .sfmn-logo img{height:32px}#sfmNav .sfmn-cta{padding:9px 13px;font-size:13px}}
+.sfmn-stub{display:none!important}
+
+#sfmFoot{display:block;background:#060d18;color:rgba(255,255,255,.62);padding:54px 0 30px;margin:0;border:0;border-top:1px solid rgba(255,255,255,.09);font-family:inherit;font-size:14px;line-height:1.5;text-align:left}
+#sfmFoot *,#sfmFoot *::before,#sfmFoot *::after{box-sizing:border-box}
+#sfmFoot .sfmf-in{max-width:1200px;margin:0 auto;padding:0 24px}
+#sfmFoot .sfmf-grid{display:grid;grid-template-columns:2fr 1fr 1.7fr 1fr;gap:30px;margin-bottom:34px}
+#sfmFoot .sfmf-logo{color:#fff;font-weight:800;font-size:18px;margin:0 0 12px}
+#sfmFoot .sfmf-logo b{color:#E85D26}
+#sfmFoot p{margin:0;color:rgba(255,255,255,.55);font-size:14px;line-height:1.6;max-width:290px}
+#sfmFoot .sfmf-tel{display:inline-block;margin-top:10px;color:#fff;font-weight:700;font-size:15px}
+#sfmFoot h4{color:#fff;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin:0 0 14px;font-weight:800}
+#sfmFoot a{color:rgba(255,255,255,.6);text-decoration:none}
+#sfmFoot .sfmf-col a{display:block;margin:0 0 8px;font-size:14px}
+#sfmFoot .sfmf-ind>div{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+#sfmFoot a:hover{color:#fff}
+#sfmFoot .sfmf-copy{text-align:center;color:rgba(255,255,255,.42);font-size:13px;border-top:1px solid rgba(255,255,255,.09);padding-top:24px;max-width:none}
+#sfmFoot .sfmf-copy a{color:rgba(255,255,255,.6)}
+@media (max-width:860px){#sfmFoot .sfmf-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#sfmFoot{padding:40px 0 26px}#sfmFoot .sfmf-in{padding:0 20px}#sfmFoot .sfmf-grid{grid-template-columns:1fr;gap:24px}}
