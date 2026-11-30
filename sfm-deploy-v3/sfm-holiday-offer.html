@@ -307,13 +307,32 @@ a.hh-card:hover .hh-card-cta{background:#c62c0d}
   </script>
 
   <script>
-    window.setTimeout(() => {
-      const chatScript = document.createElement('script');
-      chatScript.src = 'https://widgets.leadconnectorhq.com/loader.js';
-      chatScript.dataset.resourcesUrl = 'https://widgets.leadconnectorhq.com/chat-widget/loader.js';
-      chatScript.dataset.widgetId = '68acd79867efe8883b05e89e';
-      document.body.appendChild(chatScript);
-    }, 15000);
+    (function () {
+      // Nov 30: on phones the chat bubble and its greeting covered the
+      // "Claim my holiday savings" button, so on phones the chat only loads
+      // once the offer card has been scrolled past. Desktop is unchanged.
+      let loaded = false;
+      function loadChat() {
+        if (loaded) return;
+        loaded = true;
+        const chatScript = document.createElement('script');
+        chatScript.src = 'https://widgets.leadconnectorhq.com/loader.js';
+        chatScript.dataset.resourcesUrl = 'https://widgets.leadconnectorhq.com/chat-widget/loader.js';
+        chatScript.dataset.widgetId = '68acd79867efe8883b05e89e';
+        document.body.appendChild(chatScript);
+      }
+      const card = document.querySelector('.hh-card');
+      const isPhone = window.matchMedia('(max-width: 768px)').matches;
+      window.setTimeout(() => {
+        if (!isPhone || !card) { loadChat(); return; }
+        const pastCard = () => card.getBoundingClientRect().bottom < 0;
+        if (pastCard()) { loadChat(); return; }
+        const onScroll = () => {
+          if (pastCard()) { window.removeEventListener('scroll', onScroll); loadChat(); }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }, 15000);
+    })();
   </script>
 <script defer src="/sfm-tracking.js?v=20261128"></script>
 

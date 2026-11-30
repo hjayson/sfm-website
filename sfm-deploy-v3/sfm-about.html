@@ -465,7 +465,10 @@
   
     /* NAVFIX-1200: collapse crowded nav to hamburger on smaller desktops */
     @media (max-width:1200px){.nav-links,.nav-phone,.nav-cta,.nav-book-btn{display:none!important;}.hamburger{display:flex!important;}}
-  </style>
+  /* Nov 30: stop sideways scroll on phones */
+.workshop-inner>*{min-width:0}
+.workshop-stat-row{flex-wrap:wrap}
+</style>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDLWCX753N"></script>
