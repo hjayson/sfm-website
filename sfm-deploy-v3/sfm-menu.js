@@ -2,7 +2,7 @@
 (function(){
   var MAIN=[["Services","/sfm-services.html"],["Pricing","/sfm-pricing.html"],["Results","/sfm-results.html"],["Our Work","/sfm-portfolio.html"],["About","/sfm-about.html"],["Contact","/sfm-contact.html"]];
   var MORE=[["AI Workshop","/sfm-ai-workshop.html"],["Podcasting","/sfm-podcasting.html"],["The Digital Garden","/sfm-digital-garden.html"],["NetWORKs Café","/sfm-networks-cafe.html"],["Free Brand Kit","/sfm-brand-kit-free.html"],["Free Brand Studio","/sfm-brand-studio.html"],["Blog","/sfm-blog.html"],["The Scroll","/sfm-the-scroll.html"],["Team","/sfm-team.html"]];
-  var BOOK="https://link.salesfunnelmarketing.us/widget/bookings/meetingwithjayson";
+  var BOOK="https://link.salesfunnelmarketing.us/widget/booking/j0UZyKhBt8gnCyLaf1Wb";
   var menu,lastBtn;
   function here(h){var p=location.pathname.replace(/\.html$/,"").replace(/\/$/,"")||"/";return p===h.replace(/\.html$/,"").replace(/\/$/,"");}
   function link(l){return '<a href="'+l[1]+'"'+(here(l[1])?' aria-current="page"':'')+'>'+l[0]+'</a>';}
