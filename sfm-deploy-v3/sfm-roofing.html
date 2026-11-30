@@ -442,6 +442,11 @@
     .cs-step p{font-size:15.5px;line-height:1.8;color:rgba(255,255,255,.78);}
     .cs-step p strong{color:var(--white);}
     .cs-foot{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;}
+    /* Nov 30: fewer stats after removing unverified results */
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    #proof-band .pb-inner{grid-template-columns:repeat(2,1fr);max-width:720px;margin:0 auto;}
+    #results .results-grid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto;}
+    @media (max-width: 540px){.hero-stats{grid-template-columns:1fr;}}
 </style>
 
   <!-- Google Analytics -->
@@ -515,10 +520,6 @@
             <div class="hero-stat-label">Website Traffic After a Roofer Rebrand</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-num">4.7×</div>
-            <div class="hero-stat-label">Average ROAS</div>
-          </div>
-          <div class="hero-stat">
             <div class="hero-stat-num">24hr</div>
             <div class="hero-stat-label">Storm Campaign Launch</div>
           </div>
@@ -570,17 +571,9 @@
         <div class="pb-num">3×</div>
         <div class="pb-label">Website Traffic After a Roofer Rebrand</div>
       </div>
-      <div class="pb-stat reveal reveal-delay-1">
-        <div class="pb-num">4.7×</div>
-        <div class="pb-label">Average Return on Ad Spend</div>
-      </div>
       <div class="pb-stat reveal reveal-delay-2">
         <div class="pb-num">24hr</div>
         <div class="pb-label">Storm Campaign Launch Time</div>
-      </div>
-      <div class="pb-stat reveal reveal-delay-3">
-        <div class="pb-num">$380K</div>
-        <div class="pb-label">Jobs from a Single Campaign</div>
       </div>
     </div>
   </div>
@@ -752,22 +745,6 @@
         <div class="result-context">Website traffic after the rebrand</div>
         <p class="result-desc">We rebranded a roofing contractor, and his website traffic tripled.</p>
         <div class="result-meta">Rebrand</div>
-      </div>
-
-      <div class="result-card reveal reveal-delay-1">
-        <div class="result-eyebrow">Year-Round Campaign · Northwest Ohio Roofer</div>
-        <div class="result-num">4.7×</div>
-        <div class="result-context">Return on ad spend across a full 12-month campaign</div>
-        <p class="result-desc">Running a combination of storm-response and evergreen campaigns, this contractor generated $4.70 in booked revenue for every $1 spent on advertising. The off-season trust-building content kept their warm audience engaged so storm ads converted at a premium rate.</p>
-        <div class="result-meta">Meta Ads + Organic Social · Full Year Strategy</div>
-      </div>
-
-      <div class="result-card reveal reveal-delay-2">
-        <div class="result-eyebrow">Single Campaign Revenue · Insurance Restoration</div>
-        <div class="result-num">$380K</div>
-        <div class="result-context">In closed roofing jobs from a single Facebook campaign</div>
-        <p class="result-desc">One storm. One targeted campaign launched within 24 hours. A roofing contractor in Northwest Ohio closed $380,000 in insurance restoration work as a direct result of Facebook ads targeting homeowners in the storm path, before their competitors even started knocking doors.</p>
-        <div class="result-meta">Storm Response Ads · Insurance Restoration Focus</div>
       </div>
     </div>
   </div>
