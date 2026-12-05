@@ -469,7 +469,7 @@ document.getElementById('newCards').innerHTML=[...SHEETS].sort((a,b)=>a.d-b.d).s
 document.getElementById('heroCount').textContent=`${CATS.length} topics · ${SHEETS.length} sheets`;
 document.getElementById('topics').innerHTML=CATS.map(c=>{
   const n=SHEETS.filter(s=>s.c===c.id).length;
-  return `<a class="topic${n?'':' soon'}" href="#cat-${c.id}" aria-label="${esc(c.name)}, ${n?n+' sheets':'coming soon'}">
+  return `<a class="topic${n?'':' soon'}" href="#cat-${c.id}" aria-label="${esc(c.name)}, ${n?n+(n===1?' sheet':' sheets'):'coming soon'}">
     <div class="topic-top"><span class="ico">${ICONS[c.icon].replace(/width="22" height="22"/,'width="20" height="20"')}</span>${c.top?'<span class="tag">Most requested</span>':''}</div>
     <h3>${esc(c.name)}</h3>
     <p>${esc(c.desc)}</p>
