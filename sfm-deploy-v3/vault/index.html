@@ -245,6 +245,40 @@ img{max-width:100%}
 body{margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{margin:0;font-size:13px;color:#E8A98F;min-height:0}
+/* submit a sheet */
+.top-submit{margin-left:auto;margin-right:14px;padding:8px 14px;font-size:13.5px}
+.top-submit+.who{margin-left:0}
+.top-submit .short{display:none}
+.sub-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 48px;align-items:start}
+.sub-intro h1{font-size:clamp(34px,4.4vw,48px);margin:8px 0 12px}
+.sub-intro p{margin:0;color:var(--muted);max-width:42ch}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);font-family:var(--mono);font-size:12px;color:var(--accent)}
+.steps b{display:block;color:var(--fg);font-weight:600;margin-bottom:2px}
+.steps span{color:var(--muted);font-size:14px}
+.sub-form{display:grid;gap:16px;padding:26px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--surface2),var(--surface))}
+.sub-form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field select,.field textarea{font:inherit;font-size:16px;padding:13px 14px;border-radius:8px;border:1px solid #2E353D;background:rgba(14,16,19,.82);color:var(--fg)}
+.field textarea{min-height:96px;resize:vertical}
+.field select:focus,.field textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.field .hint{font-size:12.5px;color:var(--dim)}
+.drop{display:flex;gap:14px;align-items:center;padding:16px;border:1px dashed var(--line2);border-radius:10px;background:rgba(14,16,19,.5);cursor:pointer}
+.drop:hover,.drop:focus-within{border-color:var(--accent)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop .ico{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);color:var(--accent)}
+.drop b{display:block;font-weight:600}
+.drop span{font-size:13px;color:var(--muted)}
+.or{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em;font-family:var(--mono)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.check{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:14px;color:#C4CAD1;align-items:start}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.review{margin:0;font-size:13.5px;color:var(--muted);padding:12px 14px;border-radius:8px;background:rgba(201,183,142,.07);border:1px solid rgba(201,183,142,.22)}
+.sub-done{text-align:center;padding:40px 26px}
+.sub-done h2{font-size:28px;margin:10px 0 8px}
+.sub-done p{color:var(--muted);margin:0 auto 22px;max-width:40ch}
+@media (max-width:980px){.sub-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.sub-form{padding:20px}.sub-form .row{grid-template-columns:1fr}.top-submit .full{display:none}.top-submit .short{display:inline}.top-submit{padding:8px 12px;margin-right:8px}}
 .dl{text-decoration:none}
 .join a{color:var(--fg);text-underline-offset:3px}
 .topic.soon{opacity:.72}
@@ -328,6 +362,7 @@ src="https://www.facebook.com/tr?id=331104330662440&ev=PageView&noscript=1" alt=
     <div class="wrap">
       <a class="wordmark" href="#home" aria-label="NetWORKs Café Vault home"><img class="wm-logo" data-img="logo" alt="NetWORKs Cafe"></a>
       <span class="vault-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>The Vault</span>
+      <a class="btn btn-ghost top-submit" href="#submit" aria-label="Submit a sheet"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg><span class="full">Submit a sheet</span><span class="short">Submit</span></a>
       <div class="who"><span class="name" id="whoName"></span><span class="avatar" aria-hidden="true" id="whoAv"></span><button class="linkish" type="button" id="signOut">Sign out</button></div>
     </div>
   </header>
@@ -365,11 +400,11 @@ src="https://www.facebook.com/tr?id=331104330662440&ev=PageView&noscript=1" alt=
           <div>
             <span class="eyebrow">For local experts</span>
             <h2>Know something members should know?</h2>
-            <p>We're looking for local experts to write sheets for the Vault. Your name and business go on every sheet you write, in front of the whole NetWORKs Café community.</p>
+            <p>Send us a one-page guide you've written. If it's a fit, it goes in the Vault with your name and business on it, in front of the whole NetWORKs Café community.</p>
           </div>
           <div class="acts">
             <a class="btn btn-ghost" href="/sfm-contact">Request a topic</a>
-            <a class="btn btn-primary" href="/sfm-contact">Write a sheet</a>
+            <a class="btn btn-primary" href="#submit">Submit a sheet</a>
           </div>
         </section>
       </div>
@@ -400,6 +435,61 @@ src="https://www.facebook.com/tr?id=331104330662440&ev=PageView&noscript=1" alt=
         <div style="margin-top:44px">
           <div class="sec-head"><h2 style="font-size:20px">Other topics</h2></div>
           <div class="side-cats" id="sideCats"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SUBMIT A SHEET -->
+  <div id="v-submit" hidden>
+    <main class="sec gutter">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:22px"><a href="#home">The Vault</a><span aria-hidden="true">›</span><span>Submit a sheet</span></nav>
+        <div class="sub-grid">
+          <div class="sub-intro">
+            <span class="eyebrow">For members and local experts</span>
+            <h1>Submit a sheet</h1>
+            <p>Share a one-page guide that helps a Main Street business owner. Checklists, how-tos and templates all work.</p>
+            <ol class="steps">
+              <li><span class="n">01</span><div><b>Send it in</b><span>Upload your file or share a link.</span></div></li>
+              <li><span class="n">02</span><div><b>We review it</b><span>Sales Funnel Marketing checks every sheet before it's added.</span></div></li>
+              <li><span class="n">03</span><div><b>It goes in the Vault</b><span>With your name and business on it, for the whole community.</span></div></li>
+            </ol>
+          </div>
+          <div>
+            <form class="sub-form" id="submitForm" name="vault-sheet-submission" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_site" novalidate>
+              <input type="hidden" name="form-name" value="vault-sheet-submission">
+              <input type="hidden" name="page" value="/vault/#submit">
+              <p class="hp"><label>Leave this empty <input name="company_site" tabindex="-1" autocomplete="off"></label></p>
+              <div class="row">
+                <div class="field"><label for="sName">Your name</label><input id="sName" name="name" type="text" autocomplete="name" required></div>
+                <div class="field"><label for="sBiz">Business</label><input id="sBiz" name="business" type="text" autocomplete="organization"></div>
+              </div>
+              <div class="field"><label for="sEmail">Email</label><input id="sEmail" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+              <div class="row">
+                <div class="field"><label for="sTopic">Topic</label><select id="sTopic" name="topic"></select></div>
+                <div class="field"><label for="sTitle">Sheet title</label><input id="sTitle" name="title" type="text" required></div>
+              </div>
+              <div class="field"><label for="sDesc">What's it about?</label><textarea id="sDesc" name="description" maxlength="600" placeholder="One or two sentences on what a member will learn."></textarea></div>
+              <label class="drop" for="sFile">
+                <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span>
+                <span><b id="fileLabel">Upload your sheet</b><span id="fileHint">PDF or Word file, up to 8 MB</span></span>
+                <input id="sFile" name="file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+              </label>
+              <div class="or">or</div>
+              <div class="field"><label for="sLink">Share a link</label><input id="sLink" name="link" type="url" inputmode="url" placeholder="Google Drive, Dropbox or Canva link"></div>
+              <label class="check"><input type="checkbox" id="sOwn" name="own_work" value="yes"><span>This is my own work, and Sales Funnel Marketing can share it in the Vault with my name on it.</span></label>
+              <p class="review">We review every sheet before it's added and may suggest small edits.</p>
+              <p class="err" id="subErr" role="alert"></p>
+              <button class="btn btn-primary" type="submit" id="subBtn">Send my sheet</button>
+            </form>
+            <div class="sub-form sub-done" id="subDone" hidden>
+              <span class="eyebrow">Received</span>
+              <h2 id="subDoneTitle">Thanks!</h2>
+              <p>We'll review your sheet and let you know if it's added to the Vault.</p>
+              <a class="btn btn-ghost" href="#home">Back to the Vault</a>
+            </div>
+          </div>
         </div>
       </div>
     </main>
@@ -615,19 +705,55 @@ function route(){
   if(!m&&h!=='signin'&&!entering){h='signin';history.replaceState(null,'','#signin')}
   if(m)showMember();
   const isCat=h.startsWith('cat-')&&catById[h.slice(4)];
-  const view=h==='home'?'home':isCat?'cat':'signin';
+  const view=h==='home'?'home':h==='submit'?'submit':isCat?'cat':'signin';
   si.hidden=view!=='signin';
   const app=document.getElementById('v-app');
   app.hidden=view==='signin';
   if(entering){entering=false;app.classList.remove('behind','arrive')}
   document.getElementById('v-home').hidden=view!=='home';
   document.getElementById('v-cat').hidden=view!=='cat';
+  document.getElementById('v-submit').hidden=view!=='submit';
+  if(view==='submit')prepSubmit();
   if(view==='signin')resetDoor();
   if(isCat){if(curCat!==h.slice(4)){curType='all';document.querySelectorAll('#typeChips .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.type==='all'?'true':'false'))}curCat=h.slice(4);renderCat()}
   document.querySelectorAll('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===view?'true':'false'));
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+
+// submit a sheet
+const subForm=document.getElementById('submitForm');
+document.getElementById('sTopic').innerHTML=CATS.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')+'<option value="Something else">Something else</option>';
+function prepSubmit(){const m=getMember()||{};const n=document.getElementById('sName');if(!n.value&&m.first_name)n.value=m.first_name}
+const fileIn=document.getElementById('sFile');
+fileIn.addEventListener('change',()=>{const f=fileIn.files[0];
+  document.getElementById('fileLabel').textContent=f?f.name:'Upload your sheet';
+  document.getElementById('fileHint').textContent=f?`${(f.size/1048576).toFixed(1)} MB · tap to change`:'PDF or Word file, up to 8 MB'});
+subForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=subForm,err=document.getElementById('subErr'),btn2=document.getElementById('subBtn');err.textContent='';
+  if(f.company_site.value)return;
+  const bad=(el,msg)=>{err.textContent=msg;el.focus()};
+  if(!f.sName.value.trim())return bad(f.sName,'Please add your name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.sEmail.value.trim()))return bad(f.sEmail,'Please check your email address.');
+  if(!f.sTitle.value.trim())return bad(f.sTitle,'Please give your sheet a title.');
+  const file=fileIn.files[0],link=f.sLink.value.trim();
+  if(!file&&!link)return bad(fileIn,'Please upload your sheet or share a link.');
+  if(file&&!/\.(pdf|docx?)$/i.test(file.name))return bad(fileIn,'Please upload a PDF or Word file.');
+  if(file&&file.size>8*1048576)return bad(fileIn,'That file is over 8 MB. Try a link instead.');
+  if(link&&!/^https?:\/\/\S+\.\S+/i.test(link))return bad(f.sLink,'Please check the link. It should start with https://');
+  if(!f.sOwn.checked)return bad(f.sOwn,'Please confirm this is your own work.');
+  btn2.disabled=true;btn2.textContent='Sending…';
+  try{
+    const fd=new FormData(f);if(!file)fd.delete('file');
+    const r=await fetch('/',{method:'POST',body:fd});
+    if(!r.ok)throw new Error(r.status);
+    try{if(typeof gtag==='function')gtag('event','vault_sheet_submitted',{topic:f.sTopic.value})}catch(_){}
+    f.hidden=true;const d=document.getElementById('subDone');
+    document.getElementById('subDoneTitle').textContent=`Thanks, ${f.sName.value.trim().split(' ')[0]}!`;d.hidden=false;scrollTo(0,0);
+  }catch(x){err.textContent="That didn't send. Please try again, or email it to us from the contact page.";}
+  finally{btn2.disabled=false;btn2.textContent='Send my sheet'}
+});
 
 // toasts
 const toast=document.getElementById('toast');let tt;
