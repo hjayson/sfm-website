@@ -435,11 +435,16 @@ const CATS=[
 ];
 const SFM='Sales Funnel Marketing';
 const SHEETS=[
-  {c:'social-media',t:'Marketing That Wins on Main Street in 2027',s:'What is changing for local marketing next year, and the moves that keep a Main Street business found and chosen.',type:'Guide',d:0,pdf:'SFM-Main-Street-Marketing-2027-One-Pager.pdf',img:'thumb-main-street-marketing-2027.jpg'},
-  {c:'social-media',t:'December 2026 Content Calendar',s:'A ready-to-use posting plan for the month, with a post idea for every day. New every month.',type:'Template',d:1,pdf:'SFM-December-2026-Content-Calendar.pdf',img:'thumb-december-2026-content-calendar.jpg',wide:true},
-  {c:'ai-for-business',t:'Post Every Day Without Doing It Every Day',s:'How an AI posting setup works, and how to keep every post on brand while you stay in charge.',type:'Guide',d:2,pdf:'SFM-Post-Every-Day-on-Autopilot-One-Pager.pdf',img:'thumb-post-every-day-with-ai.jpg'},
-  {c:'marketing-and-seo',t:'Turn a View Into a Customer',s:'Five questions to answer before you post or pay for an ad, so every post has a job.',type:'Guide',d:3,pdf:'SFM-Turn-a-View-Into-a-Customer-One-Pager.pdf',img:'thumb-turn-a-view-into-a-customer.jpg'},
-  {c:'marketing-and-seo',t:'2027 SEO Playbook',s:'How AI answers are changing who gets found on Google, and what to do about it.',type:'Guide',d:4,pdf:'SFM-2027-SEO-Playbook-One-Pager.pdf',img:'thumb-2027-seo-playbook.jpg'}
+  {c:'starting-a-business',t:'Start Your Ohio Business the Right Way',s:'The first five steps, in order, and what each one costs, so you are set up properly before your first sale.',type:'Checklist',d:0,pdf:'SFM-Start-Your-Ohio-Business-One-Pager.pdf',img:'thumb-start-your-ohio-business.jpg'},
+  {c:'accounting-and-money',t:'Small Business Money Basics',s:'Five habits that keep your books clean and tax time calm.',type:'Guide',d:1,pdf:'SFM-Small-Business-Money-Basics-One-Pager.pdf',img:'thumb-small-business-money-basics.jpg'},
+  {c:'networking',t:'Make Networking Pay Off',s:'Turn handshakes into referrals with a simple follow-up rhythm.',type:'Guide',d:2,pdf:'SFM-Make-Networking-Pay-Off-One-Pager.pdf',img:'thumb-make-networking-pay-off.jpg'},
+  {c:'hiring-and-team',t:'Hiring Your First Employee in Ohio',s:'The paperwork checklist for a first hire, in the order you will need it.',type:'Checklist',d:3,pdf:'SFM-Hiring-Your-First-Employee-Ohio-One-Pager.pdf',img:'thumb-hiring-your-first-employee-ohio.jpg'},
+  {c:'legal-and-insurance',t:'Protect What You\'ve Built',s:'Legal and insurance basics to check once a year.',type:'Checklist',d:4,pdf:'SFM-Protect-What-Youve-Built-One-Pager.pdf',img:'thumb-protect-what-youve-built.jpg'},
+  {c:'social-media',t:'Marketing That Wins on Main Street in 2027',s:'What is changing for local marketing next year, and the moves that keep a Main Street business found and chosen.',type:'Guide',d:5,pdf:'SFM-Main-Street-Marketing-2027-One-Pager.pdf',img:'thumb-main-street-marketing-2027.jpg'},
+  {c:'social-media',t:'December 2026 Content Calendar',s:'A ready-to-use posting plan for the month, with a post idea for every day. New every month.',type:'Template',d:6,pdf:'SFM-December-2026-Content-Calendar.pdf',img:'thumb-december-2026-content-calendar.jpg',wide:true},
+  {c:'ai-for-business',t:'Post Every Day Without Doing It Every Day',s:'How an AI posting setup works, and how to keep every post on brand while you stay in charge.',type:'Guide',d:7,pdf:'SFM-Post-Every-Day-on-Autopilot-One-Pager.pdf',img:'thumb-post-every-day-with-ai.jpg'},
+  {c:'marketing-and-seo',t:'Turn a View Into a Customer',s:'Five questions to answer before you post or pay for an ad, so every post has a job.',type:'Guide',d:8,pdf:'SFM-Turn-a-View-Into-a-Customer-One-Pager.pdf',img:'thumb-turn-a-view-into-a-customer.jpg'},
+  {c:'marketing-and-seo',t:'2027 SEO Playbook',s:'How AI answers are changing who gets found on Google, and what to do about it.',type:'Guide',d:9,pdf:'SFM-2027-SEO-Playbook-One-Pager.pdf',img:'thumb-2027-seo-playbook.jpg'}
 ];
 const IMG={wide:'/vault/img/wide.jpg',plateW:'/vault/img/wide-plate.jpg',plateS:'/vault/img/square-plate.jpg',wheelW:'/vault/img/wide-wheel.webp',wheelS:'/vault/img/square-wheel.webp',logo:'/vault/img/networks-cafe-logo.webp'};
 document.querySelectorAll('[data-img]').forEach(i=>i.src=IMG[i.dataset.img]);
@@ -465,7 +470,7 @@ function card(sh,showCat=true){
 }
 
 // home
-document.getElementById('newCards').innerHTML=[...SHEETS].sort((a,b)=>a.d-b.d).slice(0,4).map(s=>card(s)).join('');
+document.getElementById('newCards').innerHTML=[...SHEETS].sort((a,b)=>a.d-b.d).slice(0,8).map(s=>card(s)).join('');
 document.getElementById('heroCount').textContent=`${CATS.length} topics · ${SHEETS.length} sheets`;
 document.getElementById('topics').innerHTML=CATS.map(c=>{
   const n=SHEETS.filter(s=>s.c===c.id).length;
