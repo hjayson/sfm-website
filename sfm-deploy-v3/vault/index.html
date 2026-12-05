@@ -473,7 +473,7 @@ src="https://www.facebook.com/tr?id=331104330662440&ev=PageView&noscript=1" alt=
               <div class="field"><label for="sDesc">What's it about?</label><textarea id="sDesc" name="description" maxlength="600" placeholder="One or two sentences on what a member will learn."></textarea></div>
               <label class="drop" for="sFile">
                 <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span>
-                <span><b id="fileLabel">Upload your sheet</b><span id="fileHint">PDF or Word file, up to 8 MB</span></span>
+                <span><b id="fileLabel">Upload your sheet</b><span id="fileHint">PDF or Word file, up to 7 MB</span></span>
                 <input id="sFile" name="file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
               </label>
               <div class="or">or</div>
@@ -728,7 +728,7 @@ function prepSubmit(){const m=getMember()||{};const n=document.getElementById('s
 const fileIn=document.getElementById('sFile');
 fileIn.addEventListener('change',()=>{const f=fileIn.files[0];
   document.getElementById('fileLabel').textContent=f?f.name:'Upload your sheet';
-  document.getElementById('fileHint').textContent=f?`${(f.size/1048576).toFixed(1)} MB · tap to change`:'PDF or Word file, up to 8 MB'});
+  document.getElementById('fileHint').textContent=f?`${(f.size/1048576).toFixed(1)} MB · tap to change`:'PDF or Word file, up to 7 MB'});
 subForm.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=subForm,err=document.getElementById('subErr'),btn2=document.getElementById('subBtn');err.textContent='';
@@ -740,7 +740,7 @@ subForm.addEventListener('submit',async e=>{
   const file=fileIn.files[0],link=f.sLink.value.trim();
   if(!file&&!link)return bad(fileIn,'Please upload your sheet or share a link.');
   if(file&&!/\.(pdf|docx?)$/i.test(file.name))return bad(fileIn,'Please upload a PDF or Word file.');
-  if(file&&file.size>8*1048576)return bad(fileIn,'That file is over 8 MB. Try a link instead.');
+  if(file&&file.size>7.5*1048576)return bad(fileIn,'That file is over 7 MB. Try a link instead.');
   if(link&&!/^https?:\/\/\S+\.\S+/i.test(link))return bad(f.sLink,'Please check the link. It should start with https://');
   if(!f.sOwn.checked)return bad(f.sOwn,'Please confirm this is your own work.');
   btn2.disabled=true;btn2.textContent='Sending…';
