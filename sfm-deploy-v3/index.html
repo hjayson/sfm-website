@@ -784,6 +784,7 @@ footer{background:#060d18;color:var(--mut);padding:54px 0 32px;font-size:14px;bo
   .hero{min-height:86vh;padding:100px 0 44px;display:flex;}
   .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 42%;opacity:.92;border-radius:0;margin:0;box-shadow:none;}
   .hero .ov{display:block;background:linear-gradient(180deg,rgba(10,22,40,.88) 0%,rgba(10,22,40,.42) 46%,rgba(10,22,40,.82) 100%);}
+  html.sfm-holiday .hero .ov{background:linear-gradient(180deg,rgba(10,22,40,.88) 0%,rgba(10,22,40,.62) 46%,rgba(10,22,40,.85) 100%);}
   .hero .ov2{display:block;background:linear-gradient(180deg,transparent 62%,var(--navy) 100%);}
   .hero .in{position:relative;padding-top:70px;}
   .hero h1,.hero .tagline,.hero .lead{text-shadow:0 2px 18px rgba(0,0,0,.55);}
@@ -808,7 +809,7 @@ footer{background:#060d18;color:var(--mut);padding:54px 0 32px;font-size:14px;bo
 
 <header class="hero">
 <video id="sfm-hero-vid" autoplay muted loop playsinline poster="/images/funnel-hero-poster.jpg"></video>
-<script>/* holiday: while the holiday theme is on, play the Christmas-lights version of the funnel video */(function(){var v=document.getElementById("sfm-hero-vid"),x=document.documentElement.classList.contains("sfm-holiday"),s=document.createElement("source");if(x)v.poster="/images/funnel-hero-lights-poster.jpg";s.src=x?"/images/funnel-hero-lights.mp4":"/images/funnel-hero.mp4";s.type="video/mp4";v.appendChild(s);})();</script>
+<script>/* holiday: while the holiday theme is on (it ends Jan 2), play real gold tree lights (Adobe Stock 502792082, licensed Dec 8 2026) instead of the funnel video */(function(){var v=document.getElementById("sfm-hero-vid"),x=document.documentElement.classList.contains("sfm-holiday"),s=document.createElement("source");if(x)v.poster="/images/holiday-gold-lights-poster.jpg";s.src=x?"/images/holiday-gold-lights.mp4":"/images/funnel-hero.mp4";s.type="video/mp4";v.appendChild(s);})();</script>
 <div class="ov"></div><div class="ov2"></div>
 <div class="wrap in">
 <span class="badge">🏆 Voted Toledo's Best Ad Agency · Best of Toledo 2025</span>
