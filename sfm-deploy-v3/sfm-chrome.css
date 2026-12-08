@@ -45,3 +45,6 @@
 #sfmFoot .sfmf-copy a{color:rgba(255,255,255,.6)}
 @media (max-width:860px){#sfmFoot .sfmf-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){#sfmFoot{padding:40px 0 26px}#sfmFoot .sfmf-in{padding:0 20px}#sfmFoot .sfmf-grid{grid-template-columns:1fr;gap:24px}}
+
+/* Holiday 2026: drawn bulb strings, ornaments and snowmen turned off on Dec 8 (real gold lights footage on the homepage instead). Harmless after Jan 2. */
+html.sfm-holiday .sfmh-lights,html.sfm-holiday .sfmh-orn,html.sfm-holiday .sfmh-man{display:none!important}
