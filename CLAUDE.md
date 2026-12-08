@@ -27,6 +27,10 @@ python3 -c "import re,sys;t=re.search(r'<title>(.*?)</title>',open(sys.argv[1]).
 
 The `og:title` and `twitter:title` can stay longer. Only the `<title>` tag has the limit.
 
+## Daily blog post: topic queue (set Dec 7, 2026)
+
+Pick each day's topic from `BLOG-QUEUE.md` at the repo root: take the first unchecked question, follow its note, and check it off (date + slug) in the same commit as the post. Only go back to choosing your own topics once every question there is checked. Still check `ls sfm-deploy-v3/sfm-blog-*.html` first so you never duplicate a post.
+
 ## Money pages for the internal link in each post
 
 Link with clean URLs (no `.html`) and descriptive anchor text.
