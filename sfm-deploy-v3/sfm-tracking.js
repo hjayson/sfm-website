@@ -1,4 +1,7 @@
-/* Booking and phone clicks indicate intent, not a completed appointment or call. */
+/* Booking and phone clicks indicate intent, not a completed appointment or call.
+   GA4 events: phone_click (tel: links) and booking_click (GoHighLevel booking widget links).
+   call_click is still sent alongside phone_click so existing GA4 reports and key events keep working;
+   drop it once phone_click is marked as a key event in GA4. */
 (function () {
   'use strict';
   if (window.sfmClickTrackingInstalled) return;
@@ -13,7 +16,7 @@
     var isPhone = destination.protocol === 'tel:';
     var isBooking = destination.protocol === 'https:' &&
       destination.hostname === 'link.salesfunnelmarketing.us' &&
-      destination.pathname.indexOf('/widget/bookings/') === 0;
+      /^\/widget\/bookings?\//.test(destination.pathname);
     if (!isPhone && !isBooking) return;
 
     var parameters = {
@@ -29,8 +32,14 @@
       parameters.page_category = 'homebuilders';
     }
     try {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', isPhone ? 'call_click' : 'booking_click', parameters);
+      // Only the live domain reports to GA4, so Netlify previews never reach production data.
+      if (typeof window.gtag === 'function' && window.sfmGaLive !== false) {
+        if (isPhone) {
+          window.gtag('event', 'phone_click', parameters);
+          window.gtag('event', 'call_click', parameters);
+        } else {
+          window.gtag('event', 'booking_click', parameters);
+        }
       }
     } catch (_) { /* Tracking must never interrupt navigation. */ }
     try {

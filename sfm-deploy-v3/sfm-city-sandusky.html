@@ -176,9 +176,14 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-CDLWCX753N');
-    gtag('config', 'G-41WDXQSBD3');
+    // GA4 only reports from the live domain, so Netlify previews (*.netlify.app) stay out of production data.
+    window.sfmGaLive = /^(www\.)?salesfunnelmarketing\.us$/.test(location.hostname);
+    if (!window.sfmGaLive) { window['ga-disable-G-CDLWCX753N'] = true; window['ga-disable-G-41WDXQSBD3'] = true; }
+    if (window.sfmGaLive) {
+      gtag('js', new Date());
+      gtag('config', 'G-CDLWCX753N');
+      gtag('config', 'G-41WDXQSBD3');
+    }
   </script>
 
   <!-- Meta Pixel Code -->
@@ -890,7 +895,7 @@
   <div class="stats-inner">
     <div class="stat"><strong>127+</strong><span>NW Ohio businesses served</span></div>
     <div class="stat"><strong>3×</strong><span>Avg. sales growth in 90 days</span></div>
-    <div class="stat"><strong>5.0 ⭐</strong><span>Google rating · 55 reviews</span></div>
+    <div class="stat"><strong>5.0 ⭐</strong><span>Google rating · 56 reviews</span></div>
     <div class="stat"><strong>Local</strong><span>Northwest Ohio agency</span></div>
   </div>
 </div>
@@ -902,10 +907,10 @@
   <div class="cities-strip">
     <p>We serve businesses across Northwest Ohio and the Lake Erie region →</p>
     <div class="city-tags">
-      <a href="sfm-city-perrysburg.html" class="city-tag">Perrysburg</a>
-      <a href="sfm-city-toledo.html" class="city-tag">Toledo</a>
-      <a href="sfm-city-maumee.html" class="city-tag">Maumee</a>
-      <a href="sfm-city-bowling-green.html" class="city-tag">Bowling Green</a>
+      <a href="/sfm-city-perrysburg" class="city-tag">Perrysburg</a>
+      <a href="/sfm-city-toledo" class="city-tag">Toledo</a>
+      <a href="/sfm-city-maumee" class="city-tag">Maumee</a>
+      <a href="/sfm-city-bowling-green" class="city-tag">Bowling Green</a>
       <a href="sfm-city-rossford.html" class="city-tag">Rossford</a>
       <a href="sfm-city-findlay.html" class="city-tag">Findlay</a>
       <a href="sfm-city-fremont.html" class="city-tag">Fremont</a>
@@ -1083,6 +1088,6 @@
       document.body.appendChild(chatScript);
     }, 15000);
   </script>
-<script defer src="/sfm-tracking.js?v=20261128"></script>
+<script defer src="/sfm-tracking.js?v=20261220"></script>
 </body>
 </html>

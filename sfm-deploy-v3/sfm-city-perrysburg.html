@@ -146,9 +146,14 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-CDLWCX753N');
-    gtag('config', 'G-41WDXQSBD3');
+    // GA4 only reports from the live domain, so Netlify previews (*.netlify.app) stay out of production data.
+    window.sfmGaLive = /^(www\.)?salesfunnelmarketing\.us$/.test(location.hostname);
+    if (!window.sfmGaLive) { window['ga-disable-G-CDLWCX753N'] = true; window['ga-disable-G-41WDXQSBD3'] = true; }
+    if (window.sfmGaLive) {
+      gtag('js', new Date());
+      gtag('config', 'G-CDLWCX753N');
+      gtag('config', 'G-41WDXQSBD3');
+    }
   </script>
 
   <!-- Meta Pixel Code -->
@@ -402,19 +407,10 @@
   <div class="cities-strip">
     <p>We serve businesses across Northwest Ohio →</p>
     <div class="city-tags">
-      <a href="sfm-city-perrysburg.html" class="city-tag active">Perrysburg</a>
-      <a href="sfm-city-toledo.html" class="city-tag">Toledo</a>
-      <a href="sfm-city-maumee.html" class="city-tag">Maumee</a>
-      <a href="sfm-city-bowling-green.html" class="city-tag">Bowling Green</a>
-      <a href="sfm-city-rossford.html" class="city-tag">Rossford</a>
-      <a href="sfm-city-findlay.html" class="city-tag">Findlay</a>
-      <a href="sfm-city-fremont.html" class="city-tag">Fremont</a>
-      <a href="sfm-city-sandusky.html" class="city-tag">Sandusky</a>
-      <a href="sfm-city-bryan.html" class="city-tag">Bryan</a>
-      <a href="sfm-city-defiance.html" class="city-tag">Defiance</a>
-      <a href="sfm-city-napoleon.html" class="city-tag">Napoleon</a>
-      <a href="sfm-city-tiffin.html" class="city-tag">Tiffin</a>
-      <a href="sfm-city-fostoria.html" class="city-tag">Fostoria</a>
+      <a href="/sfm-city-perrysburg" class="city-tag active">Perrysburg</a>
+      <a href="/sfm-city-toledo" class="city-tag">Toledo</a>
+      <a href="/sfm-city-maumee" class="city-tag">Maumee</a>
+      <a href="/sfm-city-bowling-green" class="city-tag">Bowling Green</a>
     </div>
   </div>
 
@@ -537,7 +533,7 @@
     </div>
     <div class="faq-item">
       <button class="faq-question">Do you only work with businesses in Perrysburg?<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-      <div class="faq-answer"><div class="faq-answer-inner">No. Perrysburg is home, and we also work with businesses in <a href="sfm-city-rossford.html" style="color:inherit;font-weight:600;">Rossford</a>, <a href="sfm-city-maumee.html" style="color:inherit;font-weight:600;">Maumee</a>, <a href="sfm-city-bowling-green.html" style="color:inherit;font-weight:600;">Bowling Green</a>, <a href="sfm-city-toledo.html" style="color:inherit;font-weight:600;">Toledo</a> and the rest of Northwest Ohio.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">No. Perrysburg is home, and we also work with businesses in Rossford, <a href="/sfm-city-maumee" style="color:inherit;font-weight:600;">Maumee</a>, <a href="/sfm-city-bowling-green" style="color:inherit;font-weight:600;">Bowling Green</a>, <a href="/sfm-city-toledo" style="color:inherit;font-weight:600;">Toledo</a> and the rest of Northwest Ohio.</div></div>
     </div>
   </div>
 
@@ -571,6 +567,6 @@ document.querySelectorAll('.faq-question').forEach(btn=>{
       document.body.appendChild(chatScript);
     }, 15000);
   </script>
-<script defer src="/sfm-tracking.js?v=20261128"></script>
+<script defer src="/sfm-tracking.js?v=20261220"></script>
 </body>
 </html>
