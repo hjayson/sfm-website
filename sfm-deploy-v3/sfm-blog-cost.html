@@ -141,9 +141,14 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-CDLWCX753N');
-    gtag('config', 'G-41WDXQSBD3');
+    // GA4 only reports from the live domain, so Netlify previews (*.netlify.app) stay out of production data.
+    window.sfmGaLive = /^(www\.)?salesfunnelmarketing\.us$/.test(location.hostname);
+    if (!window.sfmGaLive) { window['ga-disable-G-CDLWCX753N'] = true; window['ga-disable-G-41WDXQSBD3'] = true; }
+    if (window.sfmGaLive) {
+      gtag('js', new Date());
+      gtag('config', 'G-CDLWCX753N');
+      gtag('config', 'G-41WDXQSBD3');
+    }
   </script>
   <!-- Meta Pixel -->
   <script>
@@ -344,7 +349,7 @@
 
     <p>If you want to dig deeper into our specific packages and what's included at each level, <a href="sfm-pricing.html">see our full pricing page here</a>. Or if you're ready to talk about what makes sense for your business, <a href="https://link.salesfunnelmarketing.us/widget/booking/j0UZyKhBt8gnCyLaf1Wb" target="_blank" rel="noopener">book a free strategy call</a>.</p>
 
-    <p>We work with businesses in <a href="sfm-city-toledo.html">Toledo</a>, <a href="sfm-city-perrysburg.html">Perrysburg</a>, <a href="sfm-city-findlay.html">Findlay</a>, <a href="sfm-city-bowling-green.html">Bowling Green</a>, <a href="sfm-city-defiance.html">Defiance</a>, and across Northwest Ohio. If you're local and you're serious about growing, let's talk.</p>
+    <p>We work with businesses in <a href="/sfm-city-toledo">Toledo</a>, <a href="/sfm-city-perrysburg">Perrysburg</a>, Findlay, <a href="/sfm-city-bowling-green">Bowling Green</a>, Defiance, and across Northwest Ohio. If you're local and you're serious about growing, let's talk.</p>
   </div>
 
   <!-- RELATED -->
@@ -388,6 +393,6 @@
       document.body.appendChild(chatScript);
     }, 15000);
   </script>
-<script defer src="/sfm-tracking.js?v=20261128"></script>
+<script defer src="/sfm-tracking.js?v=20261220"></script>
 </body>
 </html>

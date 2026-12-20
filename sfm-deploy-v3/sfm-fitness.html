@@ -131,9 +131,14 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-CDLWCX753N');
-    gtag('config', 'G-41WDXQSBD3');
+    // GA4 only reports from the live domain, so Netlify previews (*.netlify.app) stay out of production data.
+    window.sfmGaLive = /^(www\.)?salesfunnelmarketing\.us$/.test(location.hostname);
+    if (!window.sfmGaLive) { window['ga-disable-G-CDLWCX753N'] = true; window['ga-disable-G-41WDXQSBD3'] = true; }
+    if (window.sfmGaLive) {
+      gtag('js', new Date());
+      gtag('config', 'G-CDLWCX753N');
+      gtag('config', 'G-41WDXQSBD3');
+    }
   </script>
 
   <!-- Meta Pixel Code -->
@@ -483,7 +488,7 @@
       document.body.appendChild(chatScript);
     }, 15000);
   </script>
-<script defer src="/sfm-tracking.js?v=20261128"></script>
+<script defer src="/sfm-tracking.js?v=20261220"></script>
 
 <script type="application/ld+json">
 {

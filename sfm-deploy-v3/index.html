@@ -17,6 +17,7 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.salesfunnelmarketing.us" />
   <!-- Same homepage fonts, served locally to avoid external render-blocking stylesheets. Licenses: /fonts/*-OFL.txt -->
+  <link rel="preload" href="/images/funnel-hero-poster.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="preload" href="/fonts/inter-3100e775e861.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/caveat-15f9638095ad.woff2" as="font" type="font/woff2" crossorigin />
   <style>
@@ -469,7 +470,7 @@
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5",
-    "reviewCount": "55",
+    "reviewCount": "56",
     "bestRating": "5",
     "worstRating": "1"
   },
@@ -659,8 +660,13 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-CDLWCX753N');
+    // GA4 only reports from the live domain, so Netlify previews (*.netlify.app) stay out of production data.
+    window.sfmGaLive = /^(www\.)?salesfunnelmarketing\.us$/.test(location.hostname);
+    if (!window.sfmGaLive) { window['ga-disable-G-CDLWCX753N'] = true; window['ga-disable-G-41WDXQSBD3'] = true; }
+    if (window.sfmGaLive) {
+      gtag('js', new Date());
+      gtag('config', 'G-CDLWCX753N');
+    }
   </script>
 
   <!-- Meta Pixel Code -->
@@ -808,8 +814,8 @@ footer{background:#060d18;color:var(--mut);padding:54px 0 32px;font-size:14px;bo
 <a href="/sfm-services" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Services</a><a href="sfm-results.html">Results</a><a href="#industries" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Industries</a><a href="sfm-pricing.html">Pricing</a><a href="sfm-about.html">About</a><a href="sfm-contact.html">Contact</a><a href="/client-login/">Client login</a><a class="btn btn-lg" href="https://link.salesfunnelmarketing.us/widget/booking/j0UZyKhBt8gnCyLaf1Wb">Book a Call &rarr;</a></div>
 
 <header class="hero">
-<video id="sfm-hero-vid" autoplay muted loop playsinline poster="/images/funnel-hero-poster.jpg"></video>
-<script>/* holiday: while the holiday theme is on (it ends Jan 2), play real gold tree lights (Adobe Stock 502792082, licensed Dec 8 2026) instead of the funnel video */(function(){var v=document.getElementById("sfm-hero-vid"),x=document.documentElement.classList.contains("sfm-holiday"),s=document.createElement("source");if(x)v.poster="/images/holiday-gold-lights-poster.jpg";s.src=x?"/images/holiday-gold-lights.mp4":"/images/funnel-hero.mp4";s.type="video/mp4";v.appendChild(s);})();</script>
+<video id="sfm-hero-vid" autoplay muted loop playsinline preload="none" width="1120" height="720" poster="/images/funnel-hero-poster.webp"></video>
+<script>/* holiday: while the holiday theme is on (it ends Jan 2), play real gold tree lights (Adobe Stock 502792082, licensed Dec 8 2026) instead of the funnel video */(function(){var v=document.getElementById("sfm-hero-vid"),x=document.documentElement.classList.contains("sfm-holiday"),s=document.createElement("source");if(x)v.poster="/images/holiday-gold-lights-poster.webp";s.src=x?"/images/holiday-gold-lights.mp4":"/images/funnel-hero.mp4";s.type="video/mp4";/* speed: attach the video after the page loads so the poster paints first (faster mobile LCP) */function go(){v.appendChild(s);v.load();var p=v.play();p&&p.catch&&p.catch(function(){});}if(document.readyState==="complete")go();else window.addEventListener("load",function(){setTimeout(go,200);},{once:true});})();</script>
 <div class="ov"></div><div class="ov2"></div>
 <div class="wrap in">
 <span class="badge">🏆 Voted Toledo's Best Ad Agency · Best of Toledo 2025</span>
@@ -818,7 +824,7 @@ footer{background:#060d18;color:var(--mut);padding:54px 0 32px;font-size:14px;bo
 <div class="tagline">We build the <span class="g">machine</span> that turns strangers into customers.</div>
 <p class="lead">We help local Northwest Ohio businesses turn followers into paying customers with Facebook and Instagram ads, content, and Google Business that actually bring in leads. Real results, no fluff, and a clear 90-day plan.</p>
 <div class="hero-ctas"><a class="btn btn-lg" href="https://link.salesfunnelmarketing.us/widget/booking/j0UZyKhBt8gnCyLaf1Wb">Get a Free Strategy Call &rarr;</a><a class="btn btn-lg btn-ghost" href="sfm-results.html">See Client Results</a></div>
-<div class="trust"><span><b>5.0&#9733;</b> 55 Google Reviews</span><span><b>Local</b> NW Ohio Focus</span><span><b>Clear</b> 90-Day Plan</span><span><b>Since</b> 2017</span></div>
+<div class="trust"><span><b>5.0&#9733;</b> 56 Google Reviews</span><span><b>Local</b> NW Ohio Focus</span><span><b>Clear</b> 90-Day Plan</span><span><b>Since</b> 2017</span></div>
 </div></header>
 <section class="gradebar" aria-label="Free page grade"><div class="wrap"><div class="gb">
 <div class="gb-t">See how your page stacks up, free<small>Paste your Facebook or Instagram link. We'll email you a grade card.</small></div>
@@ -867,12 +873,12 @@ footer{background:#060d18;color:var(--mut);padding:54px 0 32px;font-size:14px;bo
 </script>
 
 
-<div class="proofbar"><div class="cap">Businesses we've grown</div><div class="marq"><div class="track"><img src="/images/logos/logo-legacy-law.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-gallon-takacs.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-culvers.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-welchs-golf.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-precision-auto.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-bollin-wealth.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-livefit.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-rmc.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-smart-financial.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-legacy-law.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-gallon-takacs.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-culvers.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-welchs-golf.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-precision-auto.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-bollin-wealth.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-livefit.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-rmc.png" alt="Client logo" loading="lazy"><img src="/images/logos/logo-smart-financial.png" alt="Client logo" loading="lazy"></div></div></div>
+<div class="proofbar"><div class="cap">Businesses we've grown</div><div class="marq"><div class="track"><img src="/images/logos/logo-legacy-law.webp" alt="Client logo" width="80" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-gallon-takacs.webp" alt="Client logo" width="308" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-culvers.webp" alt="Client logo" width="156" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-welchs-golf.webp" alt="Client logo" width="161" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-precision-auto.webp" alt="Client logo" width="80" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-bollin-wealth.webp" alt="Client logo" width="253" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-livefit.webp" alt="Client logo" width="80" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-rmc.webp" alt="Client logo" width="80" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-smart-financial.webp" alt="Client logo" width="154" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-legacy-law.webp" alt="Client logo" width="80" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-gallon-takacs.webp" alt="Client logo" width="308" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-culvers.webp" alt="Client logo" width="156" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-welchs-golf.webp" alt="Client logo" width="161" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-precision-auto.webp" alt="Client logo" width="80" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-bollin-wealth.webp" alt="Client logo" width="253" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-livefit.webp" alt="Client logo" width="80" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-rmc.webp" alt="Client logo" width="80" height="80" loading="lazy" decoding="async"><img src="/images/logos/logo-smart-financial.webp" alt="Client logo" width="154" height="80" loading="lazy" decoding="async"></div></div></div>
 
 
 <section class="block light proof-top"><div class="wrap">
 <div class="rev-an" style="text-align:center"><div class="kicker">Proof</div><h2>Real work. Real clients. Real results.</h2>
-<p class="sub" style="margin:0 auto">Voted Best of Toledo 2025 and rated 5.0 from 55 Google reviews. Here's what working with us actually looks like.</p></div>
+<p class="sub" style="margin:0 auto">Voted Best of Toledo 2025 and rated 5.0 from 56 Google reviews. Here's what working with us actually looks like.</p></div>
 <div class="rev-grid">
 <div class="rev rev-an"><div class="stars">★★★★★</div><p>"Sales Funnel Marketing is amazing. My business social media reach has grown unbelievably which has translated into near triple sales growth in the 3 short months I've used them. I can't recommend Jayson and his team enough."</p><b>Amy D., Round &amp; Round Gifts</b></div>
 <div class="rev rev-an"><div class="stars">★★★★★</div><p>"Jayson knows social platforms. In less than 6 months he turned my social media around, made it more engaging, better content, real results. He understands the analytics and gets results."</p><b>Michele K., Michele Kipplen Photography</b></div>
@@ -896,7 +902,7 @@ footer{background:#060d18;color:var(--mut);padding:54px 0 32px;font-size:14px;bo
 <div class="rev-an"><div class="kicker">Local, not national</div><h2>We're not a national agency.<br>We're your neighbors.</h2>
 <p class="sub" style="color:var(--mut)">We're a real Perrysburg team that has served Northwest Ohio since 2017, not a national shop running your account on the same template they use for every city. We know the difference between a buyer in Sylvania and a buyer in Findlay. We answer the phone when you call. We’re based in Perrysburg and work with businesses across Northwest Ohio. When something works, you'll hear about it. When something isn't working, you'll hear about that too. That is the difference between marketing that sounds local and marketing that actually is.</p>
 <div style="margin-top:24px"><a class="btn" href="sfm-about.html">Meet the Team &rarr;</a></div></div>
-<img class="rev-an" loading="lazy" decoding="async" src="/images/jayson-panel.jpg" alt="Jayson Hines of Sales Funnel Marketing speaking at a local NetWORKs Cafe networking event in Northwest Ohio" style="aspect-ratio:4/5;object-fit:cover;object-position:center 25%;">
+<img class="rev-an" loading="lazy" decoding="async" src="/images/jayson-panel.webp" width="799" height="1000" alt="Jayson Hines of Sales Funnel Marketing speaking at a local NetWORKs Cafe networking event in Northwest Ohio" style="height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;">
 </div></div></section>
 
 
@@ -944,7 +950,7 @@ footer{background:#060d18;color:var(--mut);padding:54px 0 32px;font-size:14px;bo
 </div></section>
 
 <section class="block dark"><div class="wrap"><div class="founder">
-<img class="rev-an" loading="lazy" decoding="async" src="/images/jayson-headshot-pro.jpg" alt="Jayson Hines, founder and CEO of Sales Funnel Marketing" style="aspect-ratio:4/5;object-fit:cover;object-position:center 20%;">
+<img class="rev-an" loading="lazy" decoding="async" src="/images/jayson-headshot-pro.webp" width="800" height="1067" alt="Jayson Hines, founder and CEO of Sales Funnel Marketing" style="height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;">
 <div class="rev-an"><div class="kicker">Who you're working with</div><h2>Founded and run by Jayson Hines.</h2>
 <p class="sub" style="color:var(--mut)">Sales Funnel Marketing was founded in 2017 by Jayson Hines, a Perrysburg-based social media and Meta advertising specialist who teaches AI marketing workshops for local business owners. You're not handed off to a junior account manager in another state. You work with a real local team that actually knows your market and treats your budget like their own.</p>
 <div style="margin-top:22px"><a class="btn" href="sfm-about.html">More About SFM &rarr;</a></div></div>
@@ -963,8 +969,8 @@ footer{background:#060d18;color:var(--mut);padding:54px 0 32px;font-size:14px;bo
 
 <section class="block dark"><div class="wrap">
 <div class="rev-an"><div class="kicker">Where we work</div><h2>Local marketing, town by town.</h2>
-<p class="sub" style="color:var(--mut)">Serving local businesses across Northwest Ohio and Southeast Michigan. Explore our <a href="/sfm-city-toledo" style="color:var(--ember2);text-decoration:underline">digital marketing services for Toledo businesses</a>, meet your <a href="/sfm-city-perrysburg" style="color:var(--ember2);text-decoration:underline">Perrysburg marketing team</a>, or see our <a href="/sfm-homebuilders" style="color:var(--ember2);text-decoration:underline">marketing for home builders and remodelers</a>.</p></div>
-<div class="cities row1"><a href="sfm-city-toledo.html">Toledo</a><a href="sfm-city-perrysburg.html">Perrysburg</a><a href="sfm-city-maumee.html">Maumee</a><a href="sfm-city-bowling-green.html">Bowling Green</a><a href="sfm-city-rossford.html">Rossford</a><a href="sfm-city-findlay.html">Findlay</a><a href="sfm-city-fremont.html">Fremont</a><a href="sfm-city-bryan.html">Bryan</a><a href="sfm-city-tiffin.html">Tiffin</a><a href="sfm-city-fostoria.html">Fostoria</a><a href="sfm-city-sandusky.html">Sandusky</a><a href="sfm-city-napoleon.html">Napoleon</a><a href="sfm-city-defiance.html">Defiance</a></div>
+<p class="sub" style="color:var(--mut)">Serving local businesses across Northwest Ohio and Southeast Michigan. Explore our <a href="/sfm-city-toledo" style="color:var(--ember2);text-decoration:underline">digital marketing services for Toledo businesses</a>, see how our <a href="/sfm-social-media-marketing-toledo" style="color:var(--ember2);text-decoration:underline">Toledo social media marketing</a> works, meet your <a href="/sfm-city-perrysburg" style="color:var(--ember2);text-decoration:underline">Perrysburg marketing team</a>, or see our <a href="/sfm-homebuilders" style="color:var(--ember2);text-decoration:underline">marketing for home builders and remodelers</a>.</p></div>
+<div class="cities row1"><a href="/sfm-city-toledo">Toledo</a><a href="/sfm-city-perrysburg">Perrysburg</a><a href="/sfm-city-maumee">Maumee</a><a href="/sfm-city-bowling-green">Bowling Green</a><a href="/sfm-social-media-marketing-toledo">Toledo Social Media Marketing</a></div>
 </div></section>
 
 <section class="block cta"><div class="wrap"><div class="rev-an">
@@ -985,9 +991,9 @@ window.setTimeout(function(){var c=document.createElement('script');c.src='https
   "@type": "Organization",
   "name": "Sales Funnel Marketing",
   "url": "https://www.salesfunnelmarketing.us/",
-  "award": "Best Ad Agency \u2014 Best of Toledo 2025 (Toledo City Paper, reader-voted)",
+  "award": "Best Ad Agency, Best of Toledo 2025 (Toledo City Paper, reader-voted)",
   "sameAs": ["https://toledocitypaper.com/best-of/best-of-toledo-2025/"]
 }
 </script>
-<script defer src="/sfm-tracking.js?v=20261128"></script>
+<script defer src="/sfm-tracking.js?v=20261220"></script>
 </body></html>

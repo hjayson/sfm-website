@@ -208,9 +208,14 @@ html{overflow-x:clip}.holiday-grid>*{min-width:0}.holiday-lights{position:absolu
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-CDLWCX753N');
-    gtag('config', 'G-41WDXQSBD3');
+    // GA4 only reports from the live domain, so Netlify previews (*.netlify.app) stay out of production data.
+    window.sfmGaLive = /^(www\.)?salesfunnelmarketing\.us$/.test(location.hostname);
+    if (!window.sfmGaLive) { window['ga-disable-G-CDLWCX753N'] = true; window['ga-disable-G-41WDXQSBD3'] = true; }
+    if (window.sfmGaLive) {
+      gtag('js', new Date());
+      gtag('config', 'G-CDLWCX753N');
+      gtag('config', 'G-41WDXQSBD3');
+    }
   </script>
 <link rel="stylesheet" href="/sfm-chrome.css?v=20261208">
 </head>
@@ -275,7 +280,7 @@ a.hh-card:hover .hh-card-cta{background:#c62c0d}
 <section class="holiday-hero"><div class="holiday-lights" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg"><path d="M-20 10Q300 110 600 22T1220 24" fill="none" stroke="#b9a07a" stroke-width="2"/><g fill="#ffd69a" stroke="#ffd69a" stroke-width="2"><path d="M70 36v13m140 9v13m140-10v13m140-24v13m140-41v13m140-35v13m140-12v13m140 2v13"/><ellipse cx="70" cy="55" rx="5" ry="8"/><ellipse cx="210" cy="77" rx="5" ry="8"/><ellipse cx="350" cy="80" rx="5" ry="8"/><ellipse cx="490" cy="69" rx="5" ry="8"/><ellipse cx="630" cy="41" rx="5" ry="8"/><ellipse cx="770" cy="19" rx="5" ry="8"/><ellipse cx="910" cy="20" rx="5" ry="8"/><ellipse cx="1050" cy="35" rx="5" ry="8"/></g></svg></div><div class="container holiday-grid hh2" style="padding-top:36px">
 <div class="hh-copy"><a class="hh-tap" href="https://link.salesfunnelmarketing.us/widget/booking/j0UZyKhBt8gnCyLaf1Wb" target="_blank" rel="noopener"><span class="holiday-kicker">A little holiday cheer<span class="hh-desk"> · Sales Funnel Marketing</span></span><h1>A brighter season.<br><em>A team to help<br>make it happen.</em></h1></a><p class="holiday-intro">Get a local team to run your social media and ads this season, and save $500 every month on a 6-month plan. Sign up by January 31.</p><div class="holiday-actions"><a class="btn btn-primary" href="https://link.salesfunnelmarketing.us/widget/booking/j0UZyKhBt8gnCyLaf1Wb" target="_blank" rel="noopener">Talk about the holiday offer →</a><a class="btn btn-outline" href="/sfm-pricing">Explore our packages</a></div><p class="holiday-disclaimer">A free strategy call to discuss your goals, scope and fit.</p></div>
 <a class="holiday-saving hh-card" href="https://link.salesfunnelmarketing.us/widget/booking/j0UZyKhBt8gnCyLaf1Wb" target="_blank" rel="noopener" aria-label="Book a free call about the holiday offer: $500 off every month on a 6-month plan"><span class="holiday-kicker">Unwrap your holiday savings</span><strong>$500 off</strong><p>every month of any SFM social media package on a 6-month plan.</p><p class="hh-price" style="color:#ffd69a;font-weight:700">Packages start at $2,000 a month, so you&#39;d pay $1,500 a month for all 6 months.</p><div class="total"><b>$3,000 total savings.</b><span class="hh-desk"><br>More room to put your plan to work.</span></div><span class="hh-card-cta">Claim my holiday savings →</span><p class="hh-fine">6-month minimum. The $500 comes off each of the 6 months. Sign up by January 31.</p></a></div></section>
-<section class="holiday-section hh-proof" aria-labelledby="hh-proof-h" style="padding-bottom:0"><div class="container"><span class="section-label">Local businesses we've helped</span><h2 class="section-title" id="hh-proof-h">Rated 5.0 from 55 Google reviews.</h2>
+<section class="holiday-section hh-proof" aria-labelledby="hh-proof-h" style="padding-bottom:0"><div class="container"><span class="section-label">Local businesses we've helped</span><h2 class="section-title" id="hh-proof-h">Rated 5.0 from 56 Google reviews.</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px">
 <blockquote style="margin:0;border:1px solid #e3e8ef;border-radius:12px;padding:22px;background:#fff"><div style="color:#F5A623;letter-spacing:2px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin:10px 0">"My business social media reach has grown unbelievably which has translated into near triple sales growth in the 3 short months I've used them."</p><cite style="font-style:normal;font-weight:700">Amy D., Round &amp; Round Gifts</cite></blockquote>
 <blockquote style="margin:0;border:1px solid #e3e8ef;border-radius:12px;padding:22px;background:#fff"><div style="color:#F5A623;letter-spacing:2px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin:10px 0">"The real measure of success is the conversions, people who are taking action on our posts and are entering our planning process as a result."</p><cite style="font-style:normal;font-weight:700">Richard Chamberlain, Legacy Law Group</cite></blockquote>
@@ -334,7 +339,7 @@ a.hh-card:hover .hh-card-cta{background:#c62c0d}
       }, 15000);
     })();
   </script>
-<script defer src="/sfm-tracking.js?v=20261128"></script>
+<script defer src="/sfm-tracking.js?v=20261220"></script>
 
 <script type="application/ld+json">
 {

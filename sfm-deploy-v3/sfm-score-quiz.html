@@ -362,9 +362,14 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-CDLWCX753N');
-    gtag('config', 'G-41WDXQSBD3');
+    // GA4 only reports from the live domain, so Netlify previews (*.netlify.app) stay out of production data.
+    window.sfmGaLive = /^(www\.)?salesfunnelmarketing\.us$/.test(location.hostname);
+    if (!window.sfmGaLive) { window['ga-disable-G-CDLWCX753N'] = true; window['ga-disable-G-41WDXQSBD3'] = true; }
+    if (window.sfmGaLive) {
+      gtag('js', new Date());
+      gtag('config', 'G-CDLWCX753N');
+      gtag('config', 'G-41WDXQSBD3');
+    }
   </script>
 
   <!-- Meta Pixel Code -->
@@ -396,7 +401,7 @@
     <h1>What&rsquo;s Your <span>Social Media Score?</span></h1>
     <p>Answer 4 quick questions and get your personalized score out of 100, plus 3 specific fixes for your business. Free, and it takes about a minute.</p>
     <button class="sfmq-hero-cta" onclick="sfmqOpen()">Get My Score &rarr;</button>
-    <div class="sfmq-hero-trust"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 &middot; 55 Google reviews &middot; Perrysburg, Ohio</div>
+    <div class="sfmq-hero-trust"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 &middot; 56 Google reviews &middot; Perrysburg, Ohio</div>
   </div>
 
 
@@ -920,6 +925,6 @@
       document.body.appendChild(chatScript);
     }, 15000);
   </script>
-<script defer src="/sfm-tracking.js?v=20261128"></script>
+<script defer src="/sfm-tracking.js?v=20261220"></script>
 </body>
 </html>
