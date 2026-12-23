@@ -991,6 +991,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.rev-an').forEach(function(el){io.observe(el);});
 window.setTimeout(function(){var c=document.createElement('script');c.src='https://widgets.leadconnectorhq.com/loader.js';c.dataset.resourcesUrl='https://widgets.leadconnectorhq.com/chat-widget/loader.js';c.dataset.widgetId='68acd79867efe8883b05e89e';document.body.appendChild(c);},15000);
 (function(){
+  var tucked=false;
   function phone(){return window.matchMedia('(max-width:760px)').matches;}
   function heroInView(){var h=document.querySelector('.hero');if(!h)return false;var r=h.getBoundingClientRect();return r.bottom>90&&r.top<window.innerHeight;}
   function tuckChat(){
@@ -998,11 +999,15 @@ window.setTimeout(function(){var c=document.createElement('script');c.src='https
     if(!host||!host.shadowRoot)return;
     var root=host.shadowRoot, prompt=root.querySelector('.lc_text-widget--prompt'), widget=root.querySelector('#lc_text-widget'), btn=root.querySelector('#lc_text-widget--btn');
     if(!phone()){
-      if(prompt)prompt.style.removeProperty('display');
-      if(widget)widget.style.removeProperty('bottom');
-      if(btn)btn.style.removeProperty('bottom');
+      if(tucked){
+        if(prompt)prompt.style.removeProperty('display');
+        if(widget)widget.style.removeProperty('bottom');
+        if(btn)btn.style.removeProperty('bottom');
+        tucked=false;
+      }
       return;
     }
+    tucked=true;
     if(widget)widget.style.setProperty('bottom','48px','important');
     if(btn)btn.style.setProperty('bottom','48px','important');
     if(prompt){
