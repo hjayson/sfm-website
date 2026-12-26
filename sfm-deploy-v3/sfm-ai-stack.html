@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>window.sfmHolidayLoaded=true;</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0A1628">
@@ -344,7 +344,7 @@
       gtag('config', 'G-41WDXQSBD3');
     }
   </script>
-<style id="sfmh-off">html.sfm-holiday .sfmh-lights,html.sfm-holiday .sfmh-orn,html.sfm-holiday .sfmh-man{display:none!important}</style>
+
 </head>
 <body>
   <header class="topbar">
@@ -439,7 +439,7 @@
   </main>
 
   <footer>
-    © 2026 Sales Funnel Marketing · Perrysburg, OH · <a href="sfm-privacy.html">Privacy</a>
+    © 2026 Sales Funnel Marketing · Perrysburg, OH · <a href="/sfm-privacy">Privacy</a>
   </footer>
 
   <script>
@@ -583,7 +583,7 @@
         postLead(lead).then(function () {
           track("generate_lead", { method: "ceo_ai_workflow", lead_source: lead.lead_source });
           if (typeof window.fbq === "function") window.fbq("track", "Lead");
-          window.location.href = "/sfm-ai-stack-thanks.html";
+          window.location.href = "/sfm-ai-stack-thanks";
         }).catch(function (error) {
           if (error && error.status === 503) {
             HTMLFormElement.prototype.submit.call(form);
