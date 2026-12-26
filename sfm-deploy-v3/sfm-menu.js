@@ -1,9 +1,7 @@
-/* SFM phone tweaks: hide the holiday snowmen on phones so they don't cover text. Delete this line to undo. */
-(function(){try{var s=document.createElement('style');s.textContent='@media (max-width:640px){.sfmh-man{display:none!important}}';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /* SFM phone menu v1: builds one short menu and wires every hamburger to it. */
 (function(){
-  var MAIN=[["Services","/sfm-services.html"],["Pricing","/sfm-pricing.html"],["Results","/sfm-results.html"],["Our Work","/sfm-portfolio.html"],["About","/sfm-about.html"],["Contact","/sfm-contact.html"]];
-  var MORE=[["AI Workshop","/sfm-ai-workshop.html"],["Podcasting","/sfm-podcasting.html"],["The Digital Garden","/sfm-digital-garden.html"],["NetWORKs Café","/sfm-networks-cafe.html"],["Free Brand Kit","/sfm-brand-kit-free.html"],["Free Brand Studio","/sfm-brand-studio.html"],["Blog","/sfm-blog.html"],["The Scroll","/sfm-the-scroll.html"],["Team","/sfm-team.html"]];
+  var MAIN=[["Services","/sfm-services"],["Pricing","/sfm-pricing"],["Results","/sfm-results"],["Our Work","/sfm-portfolio"],["About","/sfm-about"],["Contact","/sfm-contact"]];
+  var MORE=[["AI Workshop","/sfm-ai-workshop"],["Podcasting","/sfm-podcasting"],["The Digital Garden","/sfm-digital-garden"],["NetWORKs Café","/sfm-networks-cafe"],["Free Brand Kit","/sfm-brand-kit-free"],["Free Brand Studio","/sfm-brand-studio"],["Blog","/sfm-blog"],["The Scroll","/sfm-the-scroll"],["Team","/sfm-team"],["FAQ","/sfm-faq"],["Marketing Score Quiz","/sfm-score-quiz"],["2026 NWO Report","/2026-nwo-report"],["GBP Content Kit","/sfm-gbp-content-kit"],["NetWORKs Café Podcast","/sfm-networks-cafe-podcast"],["AI Stack","/ai-stack"]];
   var BOOK="https://link.salesfunnelmarketing.us/widget/booking/j0UZyKhBt8gnCyLaf1Wb";
   var menu,lastBtn;
   function here(h){var p=location.pathname.replace(/\.html$/,"").replace(/\/$/,"")||"/";return p===h.replace(/\.html$/,"").replace(/\/$/,"");}
